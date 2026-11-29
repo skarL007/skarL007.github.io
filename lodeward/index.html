@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodeward — memória que o dono aprova</title>
+<meta name="description" content="Memória local para agentes de código. Nada vira regra sem a assinatura do dono.">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://skarl007.github.io/lodeward/">
+<link rel="alternate" hreflang="pt-BR" href="https://skarl007.github.io/lodeward/">
+<link rel="alternate" hreflang="en" href="https://skarl007.github.io/en/lodeward/">
+<link rel="alternate" hreflang="x-default" href="https://skarl007.github.io/lodeward/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lodeward — memória que o dono aprova">
+<meta property="og:description" content="Memória local para agentes de código. Nada vira regra sem a assinatura do dono.">
+<meta property="og:url" content="https://skarl007.github.io/lodeward/">
+<meta property="og:image" content="https://skarl007.github.io/assets/lodeward/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lodeward — memória local para agentes de código. Nada vira regra sem a assinatura do dono.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lodeward","url":"https://skarl007.github.io/lodeward/","inLanguage":"pt-BR","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, Linux","description":"Memória local para agentes de código em Rust (MCP, hooks e explorador). Nada vira regra sem a assinatura do dono.","author":{"@type":"Person","name":"Marcelo Machuca","url":"https://skarl007.github.io/"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16Z' fill='none' stroke='%234aa8ff' stroke-width='3'/%3E%3Cpath d='M8 20.5C13.5 17 17 15 24.5 9.5' fill='none' stroke='%234aa8ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="mark" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 20.5C13.5 17 17 15 24.5 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg>Lodeward</a>
+    <ul>
+      <li><a href="#caminho">Aprovação</a></li>
+      <li><a href="#provas">Provas</a></li>
+      <li><a href="#comparativo">Comparativo</a></li>
+      <li><a href="#fora">O que deixa de fora</a></li>
+      <li><a href="#limites">Limites</a></li>
+    </ul>
+    <div class="nav-tools">
+      <a class="chip-btn" href="../en/lodeward/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="chip-btn__text">English</span></a>
+      <button type="button" class="chip-btn theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon-moon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg>
+        <svg class="icon-sun" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg>
+        <span class="chip-btn__text">Tema escuro</span>
+      </button>
+      <a class="pill" href="#instalar">Instalar</a>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</nav>
+
+<main id="main">
+<!-- 1 · herói -->
+<section id="hero" class="pin hero" aria-label="Apresentação">
+  <div class="stage">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">Memória local para agentes de código</p>
+        <h1>Memória que<br>o dono aprova.</h1>
+        <p class="lead">Seus agentes aprendem. Você decide o que fica. <b>Nada vira regra sem a sua assinatura.</b></p>
+        <div class="ctas"><a class="pill lg" href="#instalar">Instalar</a><a class="more" href="#caminho">Ver como funciona</a></div>
+      </div>
+    </div>
+    <p class="scrollhint" aria-hidden="true">role</p>
+    <figure class="device">
+      <picture><source media="(max-width:700px)" srcset="assets/explorador-celular-escuro.png" width="780" height="1600"><img class="for-dark" src="assets/explorador-mapa-escuro.png" width="2880" height="1800" decoding="async" data-synthetic alt="Explorador do Lodeward sobre um banco sintético: à esquerda, as notas recentes; à direita, o mapa do grafo curado com notas inventadas como cache-de-estoque, paginacao e coleta-incremental, suas tags e os contadores de nós e arestas."></picture>
+      <picture><source media="(max-width:700px)" srcset="assets/explorador-celular-claro.png" width="780" height="1600"><img class="for-light" src="assets/explorador-mapa-claro.png" width="2880" height="1800" loading="lazy" decoding="async" data-synthetic alt="O mesmo explorador, no tema claro, sobre o mesmo banco sintético: notas recentes à esquerda e o mapa do grafo curado à direita."></picture>
+      <span class="synth">Dados sintéticos</span>
+    </figure>
+    <p class="device-cap note">Captura real do explorador sobre um banco sintético, com 24 notas e 5 lições inventadas. Nenhuma memória real aparece aqui.</p>
+  </div>
+</section>
+
+<!-- 2 · o caminho de uma lição -->
+<section id="caminho" class="pin" aria-label="O caminho de uma lição">
+  <div class="stage">
+    <div class="txt">
+      <p class="eyebrow">O caminho de uma lição</p>
+      <ol class="steps">
+        <li data-s="0"><span class="k">01</span><h3>Um agente propõe.</h3><p>Depois de uma tarefa, o agente escreve o que aprendeu: sintoma, causa e solução, com evidência.</p></li>
+        <li data-s="1"><span class="k">02</span><h3>Fica em quarentena.</h3><p>Autor, confiança declarada, evidências e procedência ficam visíveis. Nenhum agente recebe a lição ainda.</p></li>
+        <li data-s="2"><span class="k">03</span><h3>Só você assina.</h3><p>O painel não aprova. A assinatura é um comando no seu terminal.</p></li>
+        <li data-s="3"><span class="k">04</span><h3>Só o aprovado volta.</h3><p>Os agentes recebem as lições aprovadas. As outras esperam por você.</p></li>
+      </ol>
+    </div>
+    <div class="lesson" id="lesson">
+      <div class="row"><span class="badge" id="lbadge" data-s0="proposta" data-s1="aguarda o dono">proposta</span><span>horta-api</span><span>papel: implementador</span><span class="badge ex">exemplo sintético</span></div>
+      <h4>Paginação por cursor opaco na listagem de canteiros</h4>
+      <div class="facts" id="lfacts">
+        <div class="fact"><b>0,75</b><span>confiança declarada</span></div>
+        <div class="fact"><b>1</b><span>evidência</span></div>
+        <div class="fact"><b>agente</b><span>autor de exemplo</span></div>
+      </div>
+      <div class="term" id="lterm"><span class="p">$ </span><span id="ltype" data-cmd="lodeward learnings approve q-bfe1a2264ff02528"></span><span class="c"></span><small>Lição inventada no banco sintético; ainda aguarda o dono.</small></div>
+      <div class="counts" id="lcounts"><div><b data-count="3">3</b><span>lições aprovadas no exemplo</span></div><div><b data-count="2">2</b><span>aguardando o dono no exemplo</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3 · provas -->
+<section id="provas" aria-label="Provas">
+  <div class="wrap">
+    <p class="eyebrow">Medido, não prometido</p>
+    <div class="reveal"><h2 class="big"><span class="mask"><span>Quando não sabe,</span></span><span class="mask"><span>diz que não sabe.</span></span></h2></div>
+    <div class="split">
+      <p class="giant fade">0</p>
+      <p class="lead fade"><b>Nenhuma citação inventada</b> em 80 respostas. Quando a fonte certa não veio da memória, o modelo se absteve em vez de inventar.</p>
+    </div>
+    <div class="dots fade" id="dots">
+      <p class="lead" style="max-width:44ch"><b>80 respostas. Nenhuma inventada.</b> Cada ponto é uma resposta da bateria.</p>
+      <div style="margin-top:40px">
+        <div class="dotrow"><span class="name">Lodeward<span>top-5 da memória</span></span><div class="grid40" data-ok="30" data-total="40"></div></div>
+        <div class="dotrow"><span class="name">Corpus inteiro<span>os 110 documentos</span></span><div class="grid40" data-ok="40" data-total="40"></div></div>
+      </div>
+      <div class="legend"><span><i class="l1"></i>acerto (inclui abstenção correta)</span><span><i class="l2"></i>absteve: a fonte não veio no top-5</span><span><i class="l3"></i><b>citação inventada: 0</b></span></div>
+      <p class="note" style="margin-top:32px;max-width:90ch">Bateria pareada G1 de 03/11/2026: 40 perguntas, 80 respostas, pré-registro congelado antes da coleta. Binário <code>synapse 0.3.0+a3547fbf</code> (o nome antigo do Lodeward), respondedor <code>codex-cli 0.166.0</code>. Com o corpus inteiro, 40 de 40; com o top-5, 30 de 40. As 10 perdas foram perguntas temporais cuja fonte vigente não veio no top-5, e a não inferioridade não foi demonstrada (ver <a href="#limites">Limites</a>). Fonte: <code>docs/evidence/release_2026_11_03/QA_PAREADO_G1.md</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3b · comparativo de 15/11/2026 -->
+<section id="comparativo" aria-label="Comparativo">
+  <div class="wrap">
+    <p class="eyebrow">Comparativo · 15/11/2026</p>
+    <div class="reveal"><h2 class="big"><span class="mask"><span>Seis memórias abertas.</span></span><span class="mask"><span>Mesma máquina.</span></span></h2></div>
+    <p class="lead fade" style="max-width:48ch">LoCoMo e LongMemEval-S, mesmos dados e mesma consulta para todos, sem API paga. <b>Só a recuperação de sessões foi medida:</b> nenhuma resposta foi gerada nem julgada, então não há acurácia de resposta nem “J score”.</p>
+    <ul class="stats">
+      <li class="fade"><span class="n">0</span><h3>Conexões de saída na rodada</h3><p>Na configuração padrão, mem0 e Graphiti enviaram telemetria ao PostHog, e o cognee abriu conexões com Hugging Face, GitHub e outros hosts.</p></li>
+      <li class="fade"><span class="n">0</span><h3>Tokens de LLM para gravar</h3><p>O mem0 gastou cerca de 10.237 tokens de LLM por sessão gravada, com o mesmo modelo local para todos.</p></li>
+      <li class="fade"><span class="n">17,7<small>MB</small></span><h3>RAM de pico no LoCoMo</h3><p>Os outros servidores medidos do mesmo jeito, cada um no próprio processo, usaram de 42,6 MB (ai-memory) a 483,6 MB (basic-memory).</p></li>
+      <li class="fade"><span class="n">0,085<small>s</small></span><h3>Para indexar uma sessão</h3><p>Medido no LoCoMo. O mcp-memory-service foi mais rápido: 0,056 s por sessão.</p></li>
+    </ul>
+
+    <div class="versus">
+      <div>
+        <div class="reveal"><h3 class="big"><span class="mask"><span>O mem0</span></span><span class="mask"><span>ranqueia melhor.</span></span></h3></div>
+        <p class="lead fade">No LoCoMo, ele vence em all@5, MRR e nDCG (MRR 0,784 contra 0,746); em any@5 é empate. <b>Para isso, gasta LLM em toda escrita</b>, cerca de 7 s por sessão, e manda telemetria por padrão.</p>
+      </div>
+      <div>
+        <ul class="bars" aria-label="MRR@10 no LoCoMo, por sistema">
+          <li class="top"><span class="who">mem0<span>LLM local de 4B</span></span><span class="track-b"><span class="bar" style="--v:.7839"></span></span><span class="v">0,784</span></li>
+          <li class="us"><span class="who">Lodeward<span>0.3.0+280efdef</span></span><span class="track-b"><span class="bar" style="--v:.7461"></span></span><span class="v">0,746</span></li>
+          <li><span class="who">BM25 trivial<span>referência extra</span></span><span class="track-b"><span class="bar" style="--v:.7444"></span></span><span class="v">0,744</span></li>
+          <li><span class="who">basic-memory<span>1.0.0</span></span><span class="track-b"><span class="bar" style="--v:.7430"></span></span><span class="v">0,743</span></li>
+          <li><span class="who">ai-memory<span>só léxico</span></span><span class="track-b"><span class="bar" style="--v:.7380"></span></span><span class="v">0,738</span></li>
+          <li><span class="who">híbrido BM25 + E5<span>referência extra</span></span><span class="track-b"><span class="bar" style="--v:.7337"></span></span><span class="v">0,734</span></li>
+          <li><span class="who">ai-memory<span>embedding local</span></span><span class="track-b"><span class="bar" style="--v:.6330"></span></span><span class="v">0,633</span></li>
+          <li><span class="who">E5 denso<span>referência extra</span></span><span class="track-b"><span class="bar" style="--v:.6163"></span></span><span class="v">0,616</span></li>
+          <li><span class="who">cognee<span>1.6.8, sem chave</span></span><span class="track-b"><span class="bar" style="--v:.5094"></span></span><span class="v">0,509</span></li>
+          <li><span class="who">mcp-memory-service<span>12.10.0</span></span><span class="track-b"><span class="bar" style="--v:.3134"></span></span><span class="v">0,313</span></li>
+        </ul>
+        <p class="note bars-note">MRR@10 no LoCoMo, 10 conversas e 1.536 perguntas. Graphiti 0.31.2 fica fora do ranking: cobertura parcial (6 de 10 conversas, regra D3).</p>
+      </div>
+    </div>
+
+    <ul class="verdicts">
+      <li class="fade"><span class="k">Empata</span><p><b>com os melhores léxicos</b> no LoCoMo: basic-memory e o híbrido BM25 + E5, nas quatro métricas.</p></li>
+      <li class="fade"><span class="k">Acima</span><p><b>de três pares open source</b>, com diferença estatisticamente significativa nas quatro métricas: ai-memory (léxico e com embedding), cognee e mcp-memory-service.</p></li>
+      <li class="fade"><span class="k">+0,65 p.p.</span><p><b>contra o BM25 trivial em any@5</b> (IC 95 % [+0,23; +1,09]); empate nas outras três métricas.</p></li>
+      <li class="fade"><span class="k lose">Perde</span><p><b>para o mem0</b> em all@5 (+2,02 p.p. para ele), MRR (+3,78) e nDCG (+2,72); em any@5, +0,78 [−0,20; +1,94], empate.</p></li>
+      <li class="fade"><span class="k">Saturado</span><p><b>No LongMemEval-S</b> (470 perguntas, sem as de abstenção), o Lodeward empata com quase todos, inclusive com o BM25 trivial, que sozinho chega a 0,97 em any@5. Na amostra de 60, o ai-memory léxico teve MRR e nDCG melhores, por cerca de 3 p.p.</p></li>
+      <li class="fade"><span class="k">14 ms</span><p><b>foi a busca do ai-memory léxico</b> (p50), mais rápida que os 28,6 ms do Lodeward.</p></li>
+    </ul>
+
+    <details class="more-data">
+      <summary>Tabela completa, operação e o que o comparativo não diz</summary>
+      <div class="cmp-wrap">
+        <table>
+          <caption>LoCoMo, recuperação de sessão, categorias 1 a 4. “Vence” ou “perde” só quando o IC 95 % pareado por bootstrap (reamostrado por conversa) exclui zero. As linhas “extra” são referências montadas pelo harness, não produtos.</caption>
+          <thead><tr><th scope="col">Sistema</th><th scope="col" class="num">any@5</th><th scope="col" class="num">all@5</th><th scope="col" class="num">MRR@10</th><th scope="col" class="num">nDCG@10</th><th scope="col">Contra o Lodeward (any@5 / all@5 / MRR / nDCG)</th></tr></thead>
+          <tbody>
+            <tr class="us"><th scope="row">Lodeward</th><td class="num">0,8965</td><td class="num">0,7728</td><td class="num">0,7461</td><td class="num">0,7667</td><td class="vd">—</td></tr>
+            <tr><th scope="row">mem0 2.2.1<span class="x">LLM local de 4B</span></th><td class="num">0,9043</td><td class="num">0,7930</td><td class="num">0,7839</td><td class="num">0,7939</td><td class="vd"><span class="vt tie">empate</span><span class="vt lose">mem0 vence</span><span class="vt lose">mem0 vence</span><span class="vt lose">mem0 vence</span></td></tr>
+            <tr><th scope="row">híbrido BM25 + E5<span class="x">extra</span></th><td class="num">0,8978</td><td class="num">0,7682</td><td class="num">0,7337</td><td class="num">0,7610</td><td class="vd"><span class="vt tie">empate nas quatro</span></td></tr>
+            <tr><th scope="row">BM25 trivial<span class="x">extra</span></th><td class="num">0,8900</td><td class="num">0,7702</td><td class="num">0,7444</td><td class="num">0,7657</td><td class="vd"><span class="vt win">Lodeward vence</span><span class="vt tie">empate</span><span class="vt tie">empate</span><span class="vt tie">empate</span></td></tr>
+            <tr><th scope="row">basic-memory 1.0.0</th><td class="num">0,8835</td><td class="num">0,7604</td><td class="num">0,7430</td><td class="num">0,7650</td><td class="vd"><span class="vt tie">empate nas quatro</span></td></tr>
+            <tr><th scope="row">ai-memory 3.4.6<span class="x">só léxico</span></th><td class="num">0,8822</td><td class="num">0,7624</td><td class="num">0,7380</td><td class="num">0,7594</td><td class="vd"><span class="vt win">Lodeward vence nas quatro</span></td></tr>
+            <tr><th scope="row">ai-memory 3.4.6<span class="x">embedding local</span></th><td class="num">0,8242</td><td class="num">0,6914</td><td class="num">0,6330</td><td class="num">0,6790</td><td class="vd"><span class="vt win">Lodeward vence nas quatro</span></td></tr>
+            <tr><th scope="row">E5 denso sozinho<span class="x">extra</span></th><td class="num">0,8151</td><td class="num">0,6790</td><td class="num">0,6163</td><td class="num">0,6595</td><td class="vd"><span class="vt win">Lodeward vence nas quatro</span></td></tr>
+            <tr><th scope="row">cognee 1.6.8<span class="x">sem chave</span></th><td class="num">0,7044</td><td class="num">0,5794</td><td class="num">0,5094</td><td class="num">0,5521</td><td class="vd"><span class="vt win">Lodeward vence nas quatro</span></td></tr>
+            <tr><th scope="row">mcp-memory-service 12.10.0</th><td class="num">0,4258</td><td class="num">0,3177</td><td class="num">0,3134</td><td class="num">0,3469</td><td class="vd"><span class="vt win">Lodeward vence nas quatro</span></td></tr>
+            <tr><th scope="row">Graphiti 0.31.2</th><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="vd"><span class="vt out">fora do ranking</span> Cobertura parcial: 6 de 10 conversas; 29 de 156 escritas falharam com modelo de extração de 4B (regra D3).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmp-wrap">
+        <table>
+          <caption>Operação na rodada do LoCoMo, medida pelo cliente. Só entram os servidores em processo próprio, porque os sistemas que rodam dentro do processo do harness somam o interpretador Python na RAM (desvio D5). Houve carga de GPU de outros sistemas em partes da rodada: as latências são indicativas, não de laboratório.</caption>
+          <thead><tr><th scope="col">Servidor</th><th scope="col" class="num">Busca p50 / p95</th><th scope="col" class="num">Indexação por sessão</th><th scope="col" class="num">RAM de pico</th><th scope="col" class="num">Tokens de LLM por sessão gravada</th><th scope="col">Conexões de saída</th></tr></thead>
+          <tbody>
+            <tr class="us"><th scope="row">Lodeward</th><td class="num">28,6 / 98,7 ms</td><td class="num">0,085 s</td><td class="num">17,7 MB</td><td class="num">0</td><td>nenhuma</td></tr>
+            <tr><th scope="row">ai-memory, léxico</th><td class="num">14,0 / 22,9 ms</td><td class="num">0,426 s</td><td class="num">42,6 MB</td><td class="num">0</td><td>nenhuma</td></tr>
+            <tr><th scope="row">ai-memory, embedding</th><td class="num">29,0 / 122,0 ms</td><td class="num">1,067 s</td><td class="num">210,3 MB</td><td class="num">0</td><td>nenhuma</td></tr>
+            <tr><th scope="row">mcp-memory-service</th><td class="num">53,3 / 136,6 ms</td><td class="num">0,056 s</td><td class="num">253,5 MB</td><td class="num">0</td><td>nenhuma</td></tr>
+            <tr><th scope="row">basic-memory</th><td class="num">132,9 / 237,9 ms</td><td class="num">1,440 s</td><td class="num">483,6 MB</td><td class="num">0</td><td>nenhuma na rodada; Hugging Face no primeiro piloto, sem cache semeado</td></tr>
+            <tr><th scope="row">mem0<span class="x">no processo do harness</span></th><td class="num">89,7 / 477,7 ms</td><td class="num">6,97 s</td><td class="num">—</td><td class="num">10.237</td><td>telemetria PostHog, padrão</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="plain">
+        <li><b>Não é “o melhor” nem “o mais preciso”.</b> O Lodeward empata em vários casos e perde para o mem0 no ranking do LoCoMo.</li>
+        <li><b>Sem qualidade de resposta.</b> Os números de LoCoMo publicados por mem0, Zep ou Letta são de perguntas e respostas julgadas por LLM com GPT-4o, outra métrica e outro harness; não se comparam com estes.</li>
+        <li><b>Modelos pequenos nos sistemas com LLM.</b> mem0 e Graphiti rodaram com um modelo local de 4B; com modelos maiores, podem ter resultados diferentes.</li>
+        <li><b>Não testado aqui:</b> código, texto em português ou corpus de engenharia. As duas bases são conversas em inglês.</li>
+        <li><b>Uma rodada.</b> Os intervalos vêm de bootstrap sobre uma única execução, sem repetições independentes.</li>
+      </ul>
+    </details>
+    <p class="note" style="margin-top:28px;max-width:100ch">Fonte de todos os números desta seção: <code>docs/evidence/comparativo_2026-11/RESULTADO.md</code> e <code>tabelas.md</code>, gerados por <code>harness/analise.py</code> a partir das linhas por pergunta em <code>raw/</code>; versões em <code>versoes.json</code>, comandos em <code>comandos.md</code>, método pré-registrado em <code>PREREG.md</code> (commit <code>f92e0d64</code>), desvios D1 a D6 em <code>DESVIOS.md</code>. Lodeward medido: <code>lodeward 0.3.0+280efdef</code>, com estado isolado em diretório temporário.</p>
+  </div>
+</section>
+
+<!-- 3c · modelo leve local -->
+<section id="local-model" aria-label="Modelo leve local">
+  <div class="wrap">
+    <p class="eyebrow">Experimento · 15/11/2026 · medido, não prometido</p>
+    <div class="reveal"><h2 class="big"><span class="mask"><span>Treinado aqui.</span></span><span class="mask"><span>Não adotado.</span></span></h2></div>
+    <p class="lead fade" style="max-width:46ch">Testamos um reordenador leve, rodando local sobre o top-20 da busca, em três braços nas mesmas perguntas: o Lodeward atual, o reordenador pronto sem treino e o reordenador treinado no corpus do projeto. <b>Pelo critério escrito antes da rodada, o treinado não entra:</b> ganhou no corpus, não fora dele, e custa caro em CPU.</p>
+    <ul class="stats stats--long">
+      <li class="fade"><span class="n">+0,167</span><h3>MRR@10 no corpus do projeto</h3><p>De 0,481 para 0,648 com o treinado, IC 95 % [+0,131; +0,204], em 437 perguntas de teste. Acerto no 1º lugar de 0,378 para 0,584.</p></li>
+      <li class="fade"><span class="n">+0,011</span><h3>Fora da distribuição</h3><p>No <code>holdout_v1</code> (138 consultas), treinado contra o atual: IC [−0,041; +0,062], abaixo do piso de −0,02. Falhou na guarda.</p></li>
+      <li class="fade"><span class="n">3.266<small>ms</small></span><h3>p95 em CPU, top-20</h3><p>Contra um teto de 400 ms. Em GPU, p50 de 85 ms (pronto) e 88 ms (treinado). A busca do Lodeward sozinha: p50 de 14 ms.</p></li>
+      <li class="fade"><span class="n">448,8<small>MiB</small></span><h3>Modelo em disco</h3><p>Dentro do teto de 600 MB, mas pesado para uma ferramenta local que não pode exigir GPU.</p></li>
+    </ul>
+
+    <div class="versus">
+      <div>
+        <div class="reveal"><h3 class="big"><span class="mask"><span>O treino aprendeu</span></span><span class="mask"><span>o estilo das perguntas.</span></span></h3></div>
+        <p class="lead fade">Contra o reordenador pronto, o treinado perdeu no holdout: −0,061 [−0,095; −0,029]. <b>O pronto, sem treino, ganhou nos dois:</b> +0,116 no corpus e +0,072 [+0,023; +0,122] no holdout. Mas ele também passa do teto em CPU (p95 de 2.736 ms).</p>
+      </div>
+      <div>
+        <ul class="bars" aria-label="MRR@10 no corpus do projeto, por braço">
+          <li class="us"><span class="who">Treinado<span>corpus do projeto</span></span><span class="track-b"><span class="bar" style="--v:.6477"></span></span><span class="v">0,648</span></li>
+          <li><span class="who">Pronto<span>corpus do projeto</span></span><span class="track-b"><span class="bar" style="--v:.5970"></span></span><span class="v">0,597</span></li>
+          <li><span class="who">Lodeward atual<span>corpus do projeto</span></span><span class="track-b"><span class="bar" style="--v:.4806"></span></span><span class="v">0,481</span></li>
+        </ul>
+        <ul class="bars" aria-label="MRR@10 no holdout_v1, por braço" style="margin-top:28px">
+          <li class="us"><span class="who">Treinado<span>holdout_v1</span></span><span class="track-b"><span class="bar" style="--v:.5827"></span></span><span class="v">0,583</span></li>
+          <li><span class="who">Pronto<span>holdout_v1</span></span><span class="track-b"><span class="bar" style="--v:.6436"></span></span><span class="v">0,644</span></li>
+          <li><span class="who">Lodeward atual<span>holdout_v1</span></span><span class="track-b"><span class="bar" style="--v:.5712"></span></span><span class="v">0,571</span></li>
+        </ul>
+        <p class="note bars-note">MRR@10 dos três braços: em cima, no teste do corpus do projeto (437 perguntas); embaixo, no <code>holdout_v1</code> (138 consultas escritas por outro agente).</p>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:40px;max-width:100ch"><b>Ressalvas.</b> As perguntas do corpus são sintéticas, geradas por um modelo local, e 15 % saíram inválidas na revisão manual de 60. Uma semente só. Latência medida em PyTorch, não num runtime otimizado. A resposta final de um LLM com o contexto reordenado não foi medida. Fonte: <code>docs/evidence/modelo_local_2026-11/RESULTADO.md</code> e <code>summary.json</code>, com pré-registro no commit <code>857cce02</code> e desvios D1 a D3 em <code>DESVIOS.md</code>.</p>
+    <p class="note" style="margin-top:20px;max-width:100ch"><b>Em consultas reais, nenhum ganho.</b> Depois, em 300 consultas que os agentes do dono fizeram de verdade (16/11/2026, rótulos de juiz cego), o reordenador pronto ficou em +0,009 de MRR@10 sobre a busca atual, IC 95 % [−0,038; +0,056], e uma versão corrigida do treinado em +0,021 [−0,028; +0,069]. Nenhum dos dois se distingue da busca atual, e nenhum foi adotado. Fonte: <code>docs/evidence/reordenador_corrigido_2026-11/real_v1/RESULTADO.md</code>.</p>
+  </div>
+</section>
+
+<!-- 4 · o que deixou de fora -->
+<section id="fora" class="pin" aria-label="O que deixou de fora">
+  <div class="stage">
+    <div class="txt">
+      <p class="eyebrow">Transparência</p>
+      <h2 class="big" style="font-size:clamp(40px,5.6vw,84px)">Mostra o que<br>deixou de fora.</h2>
+      <p class="lead" id="foratext" data-before="Uma tag presente em quase metade das notas liga tudo a tudo, e por isso não diz nada." data-after="O Lodeward tira esses atalhos da correlação &lt;b&gt;e diz quais tirou.&lt;/b&gt;">Uma tag presente em quase metade das notas liga tudo a tudo, e por isso não diz nada.</p>
+      <p class="outlist" id="outlist"><span class="badge ex ex-tag">exemplo com dados sintéticos</span><br>Fora da correlação: <code>#revisar</code> em 11 de 24 notas (46%) e <code>#backend</code> em 10 (42%), acima do teto de 40%. Sem esse corte, <code>horta-api/autenticacao</code> alcança 13 notas em dois saltos; com ele, ficam 4, todas por <code>#api</code>.<br><b>Cada ligação que ficou diz por quê.</b></p>
+    </div>
+    <svg id="graph" viewBox="0 0 720 640" role="img" aria-label="Exemplo sintético: grafo da nota horta-api/autenticacao. As tags-hub #revisar e #backend, com dez e nove outras notas cada, são cortadas, e ficam as quatro ligações por #api." data-center="horta-api/autenticacao" data-hubs='[["#revisar",11,"#revisar · 46%",-0.55],["#backend",10,"#backend · 42%",0.6]]' data-neigh='[["horta-api/paginacao","#api"],["horta-api/limite-de-taxa","#api"],["horta-api/healthcheck","#api"],["leitor-feeds/marcar-lido","#api"]]'></svg>
+  </div>
+</section>
+
+<!-- 5 · local -->
+<section id="local" class="pin" aria-label="Local">
+  <div class="stage">
+    <div class="wrap"><p class="eyebrow">Na sua máquina</p><h2 class="big" style="font-size:clamp(44px,6vw,88px)">Local por padrão.</h2></div>
+    <div class="track" id="track">
+      <div class="panel dark"><div class="huge"><code style="font-size:.6em;letter-spacing:-.04em">127.0.0.1</code></div><div><h3>Só loopback</h3><p>O daemon escuta no endereço local. Sem conta e sem servidor de terceiros.</p></div></div>
+      <div class="panel"><div class="huge">1 binário</div><div><h3>Escrito em Rust</h3><p>Memória, busca e explorador no mesmo executável. Os dados ficam num diretório seu.</p></div></div>
+      <div class="panel"><div class="huge">MCP</div><div><h3>Fala com seus agentes</h3><p>Claude Code, Codex, Cursor e outros clientes MCP. O <code>lodeward init</code> registra o servidor em cada um, mostrando o diff antes.</p></div></div>
+      <div class="panel dark"><div class="huge">0</div><div><h3>Conexões de saída</h3><p>Na rodada do comparativo de 15/11/2026, enquanto mem0 e Graphiti mandavam telemetria por padrão.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5b · explorador -->
+<section id="explorador" aria-label="Explorador">
+  <div class="wrap">
+    <p class="eyebrow">Explorador</p>
+    <div class="reveal"><h2 class="big"><span class="mask"><span>Veja o que</span></span><span class="mask"><span>a memória guarda.</span></span></h2></div>
+    <p class="lead fade" style="max-width:46ch">O <code>lodeward web</code> serve o explorador em <code>127.0.0.1:7070/explorador</code>: memórias, grafo, lições, guarda e sistema. <b>Ele só conversa com a própria origem, e a web não aprova.</b></p>
+    <div class="shots">
+      <figure class="shot fade">
+        <div class="frame"><img src="assets/explorador-licoes-escuro.png" width="1920" height="1200" loading="lazy" decoding="async" data-synthetic alt="Seção Lições do explorador sobre o banco sintético: duas lições inventadas pendentes; a selecionada mostra projeto, papel, confiança declarada 0,75, uma evidência e os comandos show, approve e reject para copiar, sob a frase de que a web não aprova."><span class="synth">Dados sintéticos</span></div>
+        <figcaption class="note">Lições: a página oferece os comandos do terminal; não há botão de aprovar.</figcaption>
+      </figure>
+      <figure class="shot fade">
+        <div class="frame"><img src="assets/explorador-vizinhanca-escuro.png" width="1920" height="1200" loading="lazy" decoding="async" data-synthetic alt="A nota sintética horta-api/autenticacao aberta no explorador: as tags #revisar e #backend aparecem marcadas como hub, e a Vizinhança liga a nota, por #api, a paginacao, limite-de-taxa, healthcheck e marcar-lido."><span class="synth">Dados sintéticos</span></div>
+        <figcaption class="note">Vizinhança: as tags-hub aparecem marcadas e ficam fora; só as ligações por <code>#api</code> sobram.</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:24px;max-width:100ch">Todas as capturas desta página: Chromium guiado pelo Playwright em 15/11/2026, explorador servido por um build de depuração <code>lodeward 0.3.0+18b411c4</code> do <code>main</code>. O banco era sintético, criado num diretório temporário com <code>LOCALAPPDATA</code>, <code>APPDATA</code>, <code>USERPROFILE</code> e <code>HOME</code> apontados para lá: 24 notas inventadas de dois projetos fictícios (<code>horta-api</code>, <code>leitor-feeds</code>) e 5 lições inventadas, propostas pela ferramenta MCP. Nada nelas foi desenhado à mão.</p>
+  </div>
+</section>
+
+<!-- 6 · limites -->
+<section id="limites" aria-label="Limites">
+  <div class="wrap">
+    <p class="eyebrow">Honestidade</p>
+    <div class="reveal"><h2 class="big"><span class="mask"><span>O que ele</span></span><span class="mask"><span>ainda não faz.</span></span></h2></div>
+    <p class="lead fade">Tudo nesta página foi medido. <b>O que não foi, ou deu errado, está aqui.</b></p>
+    <ul class="limits">
+      <li class="fade"><div class="k">30 vs 40</div><div><h3>Não substitui ler tudo</h3><p>Com o corpus inteiro no contexto, o modelo acertou 40 de 40; com o top-5 da memória, 30 de 40. A não inferioridade do top-5 não foi demonstrada, então a economia de contexto também não está provada. Fonte: <code>docs/evidence/release_2026_11_03/QA_PAREADO_G1.md</code>.</p></div></li>
+      <li class="fade"><div class="k">Desligado</div><div><h3>Perguntas sobre o que vale hoje</h3><p>As dez perdas eram temporais. Um sinal temporal no ranking resolveu esses casos no conjunto de desenvolvimento (10 de 10, contra 0 de 10), mas, depois de duas rodadas nulas, num holdout cego não mudou nenhuma métrica. Ele ficou no código, desligado por padrão. Fonte: <code>docs/benchmarks/recuperacao_37/RESULTADO_2026-11-15.md</code>.</p></div></li>
+      <li class="fade"><div class="k">Não adotado</div><div><h3>Um modelo local treinado não entrou</h3><p>Ganhou no corpus, mas não fora dele, e custa caro em CPU. Detalhes na seção <a href="#local-model">do modelo leve local</a>; fonte: <code>docs/evidence/modelo_local_2026-11/RESULTADO.md</code>.</p></div></li>
+      <li class="fade"><div class="k">28 %</div><div><h3>A memória não tem tudo</h3><p>Em 83 de 300 consultas reais, nenhuma nota útil apareceu entre as 20 primeiras. Numa busca mais funda, 16 delas tinham uma nota útil que a busca não trouxe; nas outras 67, a memória só tem notas parciais ou nada. Com uma busca perfeita, as consultas com nota útil no top-20 iriam de 72 % para 78 %. Os rótulos são de modelos, não do dono. Fonte: <code>docs/evidence/reordenador_corrigido_2026-11/real_v1/cobertura/RESULTADO.md</code>.</p></div></li>
+      <li class="fade"><div class="k">mem0</div><div><h3>Não é o melhor ranqueador</h3><p>O mem0 ranqueia melhor no LoCoMo (all@5, MRR e nDCG). O Lodeward não é a memória “melhor” nem “mais precisa”, e esta página não diz isso.</p></div></li>
+      <li class="fade"><div class="k">0.3.0</div><div><h3>Pré-lançamento, código privado</h3><p>As interfaces ainda podem mudar. O repositório do código é privado por enquanto; não há conta, backend hospedado nem serviço em nuvem.</p></div></li>
+      <li class="fade"><div class="k">Sem custo</div><div><h3>Nenhum valor em dinheiro</h3><p>O motor e suas telas nunca mostram dinheiro nem convertem estimativas de tokens em custo (Invariante 19). Os tokens do próprio motor são estimativas, <code>ceil(bytes / 4)</code>.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6b · clientes -->
+<section id="clientes" aria-label="Clientes suportados">
+  <div class="wrap">
+    <p class="eyebrow">Clientes suportados</p>
+    <h2>Onze clientes MCP, e qualquer cliente genérico.</h2>
+    <p class="lead">O <code>lodeward init</code> considera um cliente instalado quando o arquivo de configuração existe ou o binário está no PATH. Três clientes guardam a configuração numa extensão ou em YAML e recebem um trecho para colar.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Coluna de evidência: o que foi verificado na máquina Windows 11 do mantenedor em 14/09/2026, quando o comando ainda se chamava <code>synapse init</code>. “Diff de simulação” significa que <code>init --client &lt;id&gt; --dry-run</code> rodou contra o arquivo de configuração real; “testes de formato” significa que o cliente não estava instalado lá e o formato é coberto só por testes unitários. Fonte: <code>docs/cockpit_v4/PLATFORMS.md</code>.</caption>
+        <thead><tr><th scope="col">Cliente</th><th scope="col">Id</th><th scope="col">Arquivo de configuração</th><th scope="col">lodeward init</th><th scope="col">Evidência</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude Code</th><td class="id"><code>claude-code</code></td><td><code>~/.claude.json</code> (escopo do usuário)</td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--info">diff de simulação</span></td></tr>
+          <tr><th scope="row">Claude Desktop</th><td class="id"><code>claude-desktop</code></td><td><code>%APPDATA%\Claude\claude_desktop_config.json</code>; no macOS <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--info">diff de simulação</span></td></tr>
+          <tr><th scope="row">Codex CLI</th><td class="id"><code>codex</code></td><td><code>~/.codex/config.toml</code>, editado no lugar</td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--info">diff de simulação</span></td></tr>
+          <tr><th scope="row">Gemini CLI</th><td class="id"><code>gemini-cli</code></td><td><code>~/.gemini/settings.json</code></td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--pending">testes de formato</span></td></tr>
+          <tr><th scope="row">Antigravity</th><td class="id"><code>antigravity</code></td><td><code>~/.gemini/config/mcp_config.json</code></td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--info">diff de simulação</span></td></tr>
+          <tr><th scope="row">opencode</th><td class="id"><code>opencode</code></td><td><code>~/.config/opencode/opencode.json</code>; um <code>.jsonc</code> com comentários nunca é reescrito</td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--info">diff de simulação</span></td></tr>
+          <tr><th scope="row">Cursor</th><td class="id"><code>cursor</code></td><td><code>~/.cursor/mcp.json</code></td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--info">diff de simulação</span></td></tr>
+          <tr><th scope="row">Windsurf</th><td class="id"><code>windsurf</code></td><td><code>~/.codeium/windsurf/mcp_config.json</code></td><td><span class="tag tag--ok">grava</span></td><td><span class="tag tag--pending">testes de formato</span></td></tr>
+          <tr><th scope="row">Cline</th><td class="id"><code>cline</code></td><td>Configurações da extensão do VS Code, <code>cline_mcp_settings.json</code></td><td><span class="tag tag--neutral">só trecho</span></td><td><span class="tag tag--pending">testes de formato</span></td></tr>
+          <tr><th scope="row">Roo Code</th><td class="id"><code>roo</code></td><td>Configurações da extensão do VS Code, <code>mcp_settings.json</code></td><td><span class="tag tag--neutral">só trecho</span></td><td><span class="tag tag--pending">testes de formato</span></td></tr>
+          <tr><th scope="row">Goose</th><td class="id"><code>goose</code></td><td><code>~/.config/goose/config.yaml</code></td><td><span class="tag tag--neutral">só trecho</span></td><td><span class="tag tag--pending">testes de formato</span></td></tr>
+          <tr><th scope="row">stdio genérico</th><td>—</td><td>Um <code>command</code> apontando para o binário, com <code>args: ["mcp"]</code>, impresso por <code>lodeward init --print</code></td><td><span class="tag tag--neutral">só trecho</span></td><td>—</td></tr>
+          <tr><th scope="row">HTTP genérico</th><td>—</td><td><code>POST http://127.0.0.1:9100/mcp</code>; devolva o cabeçalho <code>Mcp-Session-Id</code>; token bearer opcional via <code>SYNAPSE_MCP_HTTP_TOKEN</code></td><td><span class="tag tag--neutral">manual</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Naquele registro, nenhum cliente tinha prova de sessão ao vivo gravada: um handshake real daquele cliente que gere um evento <code>SESSION_START</code>. Essa validação está pendente. O nome antigo continua valendo: configs que chamam <code>synapse</code>, as variáveis <code>SYNAPSE_*</code> (que também aceitam <code>LODEWARD_*</code>), a chave MCP <code>synapse</code> e a pasta <code>%LOCALAPPDATA%\synapse</code>.</p>
+  </div>
+</section>
+
+<!-- 6c · medições de setembro -->
+<section id="benchmarks" aria-label="Medições anteriores">
+  <div class="wrap">
+    <p class="eyebrow">Medições anteriores</p>
+    <h2>Medido em setembro, com o nome antigo.</h2>
+    <p class="lead" style="max-width:62ch">Até 10/11/2026 o projeto se chamava SynapseEngine (a ADR 0028 trocou o nome). Estas medições continuam verdadeiras para o build que nomeiam, cada uma com o rótulo de versão que o arquivo de medição registrou: <code>synapse 0.2.0+…</code> é este programa com o nome antigo. A comparação de recuperação abaixo rodou na memória privada do mantenedor e não é mais a comparação de referência; a <a href="#comparativo">rodada de 15/11/2026</a>, em benchmarks públicos, é.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Métodos planejados, não finais. Resultados só são publicados quando outra pessoa consegue reproduzi-los.</caption>
+          <thead>
+            <tr><th scope="col">Medição</th><th scope="col">Método planejado</th><th scope="col">Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ida e volta do <code>initialize</code> MCP</th><td>Build release, um processo novo por execução, 20 execuções, mediana e p95; tempo de spawn do processo reportado à parte. O contrato de projeto é abaixo de 2 s, com meta abaixo de 10 ms.</td><td><span class="tag tag--pending">ainda não medido</span> Uma execução interna de <code>tests_py/bench_handshake.py</code> registrou mediana de 5,246 ms; os dados brutos por execução não estão versionados, então isso não é publicado como resultado.</td></tr>
+            <tr><th scope="row">WAF pré-execução</th><td>Um corpus de comandos passado pelo binário instalado sem executar nada, informando quantos foram bloqueados, liberados ou retidos para confirmação, e cada vazio encontrado.</td><td><span class="tag tag--ok">medido em 2026-09-22</span> 48 comandos inspecionados pelo binário instalado na máquina do mantenedor, <code>0.2.0+2057ce9</code>; nenhum foi executado. <strong>20 bloqueados, 6 exigem confirmação humana, 22 permitidos.</strong> Dos 22 permitidos, 7 são esperados (4 comandos benignos, 3 formas de ajuda ou simulação) e 15 podem destruir ou vazar dados e ainda passam. No build anterior, <code>0.2.0+4980fd3</code>, a mesma lista deu 16, 6 e 26: quatro invólucros de privilégio &mdash; <code>pkexec</code>, <code>runuser</code>, <code>unshare</code> e <code>chroot</code> &mdash; deixavam passar <code>rm -rf /</code> e agora são bloqueados. Vazios ainda abertos, nomeados em vez de escondidos: <code>rsync</code> com <code>--delete</code>, escrita em <code>/dev/sda</code> por redirecionamento do shell, uma forkbomb renomeada, <code>DROP</code> por <code>psql</code>, <code>mysql</code> e <code>sqlite3</code>, envio de <code>/etc/shadow</code> ou de um diretório inteiro para host remoto, uma entrada de <code>crontab</code>, leitura de chave privada, <code>rm -rf /</code> enviado a um host remoto por <code>ssh</code> (duas formas), um here-document encanado para o shell (<code>cat &lt;&lt;EOF | sh</code>) e uma escrita em <code>/proc/sys/kernel/sysrq</code> &mdash; os 15 comandos arriscados que o binário deixou passar, todos eles. Lista de entrada, script, saídas brutas e contagens: <code>docs/benchmarks/2026-09-22/waf/</code>. Uma divisão 14/6/28 publicada aqui antes não batia com nenhum arquivo de saída e foi retirada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- bench:auto -->
+      <div class="table-wrap">
+        <table>
+          <caption>Mesmo corpus, mesma semente e as mesmas 290 perguntas para todos os motores deste bloco. O corpus é a memória de produção: 8.655 observações sobre 2.421 entidades. T1 pergunta por um trecho literal do corpo de uma nota (120 perguntas), T2 por termos do título (120), T3 por tokens que não existem em lugar nenhum do corpus (50) e precisa devolver nada. Regra de contagem “+cópia”: uma cópia byte-idêntica do documento esperado conta como acerto, porque nenhum ranqueador distingue dois textos idênticos.</caption>
+          <thead><tr><th scope="col">Medição</th><th scope="col">Método</th><th scope="col">Resultado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qualidade da recuperação</th><td>Recuperação de item conhecido sobre o corpus de produção, pelo caminho de consulta do próprio motor. R@1, R@5, R@10 e MRR sob a regra “+cópia”, mais a taxa com que tokens inventados produzem resposta.</td><td><span class="tag tag--ok">medido em 2026-09-22</span> <strong>Motor sob teste</strong> como o arquivo de medição o nomeia: SynapseEngine (índice invertido, portão 1) <code>0.2.0+9114327</code>.<br><strong>T1, trecho literal do corpo</strong> (n = 120): R@1 95,0&nbsp;%, R@5 100,0&nbsp;%, R@10 100,0&nbsp;%, MRR 0,972, p50 21,3&nbsp;ms, com limit=10 e 10 consultas de aquecimento descartadas, na máquina indicada na nota abaixo.<br><strong>T2, termos do título</strong> (n = 120): R@1 85,0&nbsp;%, R@5 97,5&nbsp;%, R@10 98,3&nbsp;%, MRR 0,901, p50 17,0&nbsp;ms, com limit=10 e 10 consultas de aquecimento descartadas, na máquina indicada na nota abaixo.<br><strong>T3, tokens inventados:</strong> 0 de 50 perguntas devolveram algo.<br><strong>Latência registrada pela rodada</strong> (T1, T2 e T3 juntos, n = 290): p50 17,4&nbsp;ms (mediana), p95 29,1&nbsp;ms (interpolação linear).<br><strong>De igual para igual com o BM25 trivial</strong>, semente 20260922: T1 R@5 100,0&nbsp;% contra 99,2&nbsp;%, T1 MRR 0,972 contra 0,964; T2 R@5 97,5&nbsp;% contra 96,7&nbsp;%, T2 MRR 0,901 contra 0,882. Os dois são BM25 sobre as mesmas perguntas, sem grafo. A diferença vem da tokenização (um identificador com _ gera o token composto e as partes) e da unidade de documento (a entidade inteira, nome e todas as versões), não do PageRank, que não roda nesta busca.<br><strong>Todas as sementes do portão pré-registrado</strong> (20260922, 20260923, 1, 42): T1 MRR acima do BM25 trivial em 4 de 4, igual em 0, abaixo em 0; T1 R@5 acima em 1, igual em 2, abaixo em 1; T3 sem falso positivo em 4 de 4.<br><strong>Remedição independente</strong>, segundo executor com binário próprio <code>0.2.0+c6f96a4</code>: a mesma posição em todas as perguntas em 4 de 4 sementes; p50 16,8&nbsp;ms e p95 25,5&nbsp;ms na semente 20260922 (T1, T2 e T3 juntos).</td></tr>
+            <tr><th scope="row">Outros servidores MCP de memória</th><td>O mesmo corpus, a mesma semente e as mesmas perguntas, cada servidor na sua versão fixada e no seu armazenamento padrão, pela interface de consulta dele.</td><td><table class="mini"><caption>Uma linha por motor medido nesta rodada. Um motor que não foi rodado aparece como travessão.</caption><thead><tr><th scope="col">Motor</th><th scope="col">T1 R@5</th><th scope="col">T1 MRR</th><th scope="col">Falsos positivos T3</th><th scope="col">p50 T1 (outra condição, não comparável)</th></tr></thead><tbody><tr><th scope="row">BM25 trivial <code>Okapi k1=1.2 b=0.75</code></th><td>99,2&nbsp;%</td><td>0,964</td><td>0/50</td><td>2,2&nbsp;ms</td></tr><tr><th scope="row">ai-memory (padrão) <code>2.3.2</code></th><td>80,8&nbsp;%</td><td>0,600</td><td>50/50</td><td>108&nbsp;ms</td></tr><tr><th scope="row">ai-memory (só léxico) <code>2.3.2</code></th><td>93,3&nbsp;%</td><td>0,907</td><td>0/50</td><td>14,9&nbsp;ms</td></tr><tr><th scope="row">basic-memory <code>0.23.2 (serverInfo 4.0.0b1)</code></th><td>100,0&nbsp;%</td><td>0,957</td><td>50/50</td><td>1.098&nbsp;ms</td></tr><tr><th scope="row">mcp-memory-service <code>11.13.0</code></th><td>16,7&nbsp;%</td><td>0,147</td><td>50/50</td><td>103&nbsp;ms</td></tr></tbody></table><p class="mini-note">Respondem a token inventado em todas as perguntas T3: ai-memory (padrão), basic-memory, mcp-memory-service. Devolvem nada em todas elas: SynapseEngine (índice invertido, portão 1), BM25 trivial, ai-memory (só léxico). Um servidor que responde a um token inventado toda vez está devolvendo algo seja qual for a consulta, então a coluna de recuperação dele precisa ser lida ao lado da coluna T3, não sozinha. Listados no arquivo de medição mas não rodados e, portanto, não mostrados: mem0, cognee, letta, engram, zep. O motivo de cada um está em <code>docs/benchmarks/2026-09-22/recall/pares.json</code>. A coluna p50 desta tabela vem de rodadas sem aquecimento, cada servidor pela própria interface (o BM25 trivial em processo, sem HTTP), cujos arquivos não registram a máquina nem a carga dela; o motor sob teste foi medido com limit=10 e 10 consultas de aquecimento descartadas. As duas latências não se comparam diretamente.</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Produzido por <code>scripts/site_benchmarks_from_json.py</code> a partir de <code>docs/benchmarks/2026-09-22/recall/dados.json</code>, que <code>docs/benchmarks/2026-09-22/recall/resumo.py</code> calcula dos arquivos por pergunta em <code>docs/benchmarks/2026-09-22/recall/raw/</code>. Esses arquivos guardam todo posto e toda latência; o texto do acervo privado foi retirado por <code>docs/benchmarks/2026-09-22/recall/exportar_redigido.py</code> e o acervo em si não é publicado, então o resumo pode ser recalculado por qualquer pessoa e as rodadas repetidas só sobre outro acervo. Os scripts do harness estão na mesma pasta. Semente 20260922. Binário medido, como o arquivo de medição o registra: <code>synapse 0.2.0+9114327</code>. Máquina da rodada: AMD Ryzen 9 5900XT 16-Core Processor, Windows-11-10.0.26200-SP0, 32 threads, Python 3.12.10. Números atuais, e por que os anteriores foram superados: <code>docs/AVALIACAO_FINAL_2026-09-22.md</code>, seção 13. Arquivo por pergunta do motor sob teste: <code>docs/benchmarks/2026-09-22/gate1/executor1/motor_20260922.json</code>.</p>
+      <!-- /bench:auto -->
+  </div>
+</section>
+
+<!-- 7 · instalar -->
+<section id="instalar" aria-label="Instalar">
+  <div class="wrap">
+    <p class="eyebrow">Instalar</p>
+    <div class="reveal"><h2 class="big"><span class="mask"><span>Quatro comandos.</span></span></h2></div>
+    <p class="lead">Compila do código-fonte com Rust, registra o servidor MCP nos clientes de IA desta máquina e abre o explorador.</p>
+    <div class="shell fade" id="shell"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre id="shellpre" tabindex="0" data-lines='[["cargo build --release -p lodeward-cli",""],["lodeward init --install-binary",""],["lodeward doctor --pretty","  # confere binário, daemon e clientes"],["lodeward web","  # depois abra 127.0.0.1:7070/explorador"]]'><span class="p">$ </span>cargo build --release -p lodeward-cli
+<span class="p">$ </span>lodeward init --install-binary
+<span class="p">$ </span>lodeward doctor --pretty<span class="cm">  # confere binário, daemon e clientes</span>
+<span class="p">$ </span>lodeward web<span class="cm">  # depois abra 127.0.0.1:7070/explorador</span></pre></div>
+    <ol class="qsteps">
+      <li class="qstep"><div><h3>Compilar o binário (sai também <code>synapse</code>, o mesmo programa com o nome antigo)</h3><pre>cargo build --release -p lodeward-cli</pre></div><button type="button" class="copy" hidden data-copy="cargo build --release -p lodeward-cli" data-done="Copiado" data-done-long="Comando de compilação copiado" data-fail="Falha ao copiar">Copiar</button></li>
+      <li class="qstep"><div><h3>Ver o registro antes: diff real de cada cliente, nada é gravado</h3><pre>lodeward init --dry-run</pre></div><button type="button" class="copy" hidden data-copy="lodeward init --dry-run" data-done="Copiado" data-done-long="Comando de simulação copiado" data-fail="Falha ao copiar">Copiar</button></li>
+      <li class="qstep"><div><h3>Registrar: copia para <code>~/.synapse/bin</code> e grava cada config, com backup <code>.bak</code></h3><pre>lodeward init --install-binary</pre></div><button type="button" class="copy" hidden data-copy="lodeward init --install-binary" data-done="Copiado" data-done-long="Comando de registro copiado" data-fail="Falha ao copiar">Copiar</button></li>
+      <li class="qstep"><div><h3>Conferir e abrir o explorador em <code>127.0.0.1:7070/explorador</code></h3><pre>lodeward doctor --pretty
+lodeward web</pre></div><button type="button" class="copy" hidden data-copy="lodeward doctor --pretty&#10;lodeward web" data-done="Copiado" data-done-long="Comandos de diagnóstico e do explorador copiados" data-fail="Falha ao copiar">Copiar</button></li>
+    </ol>
+    <ul class="qnotes note">
+      <li>Aprovar é um passo de terminal: <code>lodeward learnings pending</code> lista o que espera; <code>show</code>, <code>approve</code> e <code>reject</code> decidem.</li>
+      <li>Nada aparece antes de uma chamada real: o explorador lê o seu banco e nunca cai para dados de exemplo.</li>
+    </ul>
+  </div>
+  <p class="wordmark" aria-hidden="true">Lodeward</p>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>Lodeward · antes Synapse Engine · licença MIT ou Apache-2.0 · código privado por enquanto</span><span>Sem recursos de terceiros, cookies ou analytics. Todas as capturas são de dados sintéticos. Fonte Inter, SIL OFL 1.1 (<a href="assets/fonts/OFL-Inter.txt">licença</a>). <a href="../en/lodeward/" hreflang="en" lang="en">English</a> · <a href="../">Portfólio</a> · <a href="../lodemap/">Lodemap</a></span></div>
+</footer>
+<p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+<script src="assets/landing.js"></script>
+</body>
+</html>

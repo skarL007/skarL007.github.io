@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodemap: observabilidade de arquitetura · Marcelo Machuca</title>
+<meta name="description" content="O Lodemap transforma o seu repositório num fluxograma vivo: quem conversa com quem, por onde passa cada fluxo e o que mudou em cada versão. Scripts geram as páginas e testes apontam módulos fora do mapa.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f3ef" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://skarl007.github.io/lodemap/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lodemap: veja como o seu sistema funciona e como ele vem mudando">
+<meta property="og:description" content="Mapa C4 versionado no seu repositório, com fluxos animados, conferido por teste e mantido por scripts.">
+<meta property="og:url" content="https://skarl007.github.io/lodemap/">
+<meta property="og:image" content="https://skarl007.github.io/assets/lodemap/lodemap-og-2026-11.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lodemap: mapa de arquitetura do axios com fluxos animados, versão por versão">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lodemap: veja como o seu sistema funciona e como ele vem mudando">
+<meta name="twitter:description" content="Mapa C4 versionado no seu repositório, com fluxos animados, conferido por teste e mantido por scripts.">
+<meta name="twitter:image" content="https://skarl007.github.io/assets/lodemap/lodemap-og-2026-11.jpg">
+<meta name="twitter:image:alt" content="Lodemap: mapa de arquitetura do axios com fluxos animados, versão por versão">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Lodemap","description":"Mapa C4 versionado no repositório, com fluxos animados, conferido por teste e mantido por scripts.","url":"https://skarl007.github.io/lodemap/","codeRepository":"https://github.com/skarL007/lodemap","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","inLanguage":"pt-BR","author":{"@type":"Person","name":"Marcelo Machuca"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/lodemap/lodemap-c.css">
+<script>document.documentElement.classList.add("js")</script>
+<script>
+(function(){var r=document.documentElement,K="synapse-tema",q=null,s=null;
+try{q=new URLSearchParams(location.search).get("tema")}catch(e){}
+try{s=localStorage.getItem(K)}catch(e){}
+var t=q==="claro"?"light":q==="escuro"?"dark":s;
+if(t==="light"||t==="dark")r.setAttribute("data-theme",t);
+document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("temaBtn");if(!b)return;
+function atual(){return r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function rot(){var a=atual();b.textContent=a==="light"?b.dataset.escuro:b.dataset.claro;b.setAttribute("aria-pressed",a==="dark")}
+rot();b.addEventListener("click",function(){var n=atual()==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem(K,n)}catch(e){}rot()})})})();
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="grid" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../#p-syn" aria-label="Lodemap. Voltar ao portfólio de Marcelo Machuca"><i aria-hidden="true"></i>Lodemap</a>
+    <a class="back" href="../" aria-label="Voltar ao portfólio de Marcelo Machuca">← Portfólio</a>
+    <p class="read lab" aria-hidden="true"><span id="rv">v1.21.1</span><span><b id="rc">72</b> componentes</span></p>
+    <nav aria-label="Figuras da página">
+      <a class="nf" href="#fig-01" aria-label="01 · Problema">01</a><a class="nf" href="#fig-02" aria-label="02 · Linha do tempo">02</a><a class="nf" href="#fig-03" aria-label="03 · Entregas">03</a><a class="nf" href="#fig-04" aria-label="04 · Garantia">04</a><a class="nf" href="#fig-05" aria-label="05 · Diferença">05</a><a class="nf" href="#fig-06" aria-label="06 · Chamadas">06</a><a class="nf" href="#fig-07" aria-label="07 · Instalar">07</a><a class="nf" href="#fig-08" aria-label="08 · Limites">08</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a data-scr href="#video">Vídeo</a><a data-scr href="demo/explorador/">Demo</a><a data-scr href="https://github.com/skarL007/lodemap">Código</a>
+      <button class="tbtn" id="temaBtn" type="button" data-claro="Tema claro" data-escuro="Tema escuro" aria-pressed="false">Tema</button>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- TOPO: promessa (h1), frase de apoio, selo e vídeo juntos na primeira tela -->
+<section class="vhero" id="video" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="vh-head">
+      <h1 class="vh-t" id="h-hero">Veja como o seu sistema funciona. <span>E como ele vem mudando.</span></h1>
+      <p class="vh-s">Um mapa C4 no seu repositório, com fluxos animados e conferido por teste.</p>
+      <p class="vh-b"><a class="btn pri" data-scr href="demo/explorador/">Ver o mapa do axios →</a><a class="btn" data-scr href="#story-1">Como funciona ↓</a></p>
+    </div>
+    <p class="lab vh-k"><span>Lodemap</span><span>vídeo · 48 s</span></p>
+    <figure class="shot vid">
+      <div class="vp">
+        <video class="v169" controls playsinline preload="none" width="1280" height="720" poster="../assets/lodemap/video/lodemap-video-16x9-720.jpg" aria-label="Vídeo de lançamento do Lodemap, 16:9, sem narração">
+          <source src="../assets/lodemap/video/lodemap-video-16x9-720.mp4" type="video/mp4">
+        </video>
+        <video class="v916" controls playsinline preload="none" width="720" height="1280" poster="../assets/lodemap/video/lodemap-video-9x16-720.jpg" aria-label="Vídeo de lançamento do Lodemap, 9:16, sem narração">
+          <source src="../assets/lodemap/video/lodemap-video-9x16-720.mp4" type="video/mp4">
+        </video>
+        <button class="vplay" type="button" aria-label="Assistir ao vídeo (48 s, com som)"><span class="vplay-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vplay-t">Assistir · 48 s</span></button>
+      </div>
+      <figcaption>
+        <p>Os 14 passos de uma requisição do axios, as cinco releases e o teste que falha quando o mapa fica para trás. Gravado do mapa real do axios v1.21.1. O dado de 58% é de Xia et al., IEEE TSE, 2018.</p>
+        <p class="sn">Sem narração; todo o texto está na tela.</p>
+        <p class="nn"><b>Por que os totais diferem?</b> No modelo do axios há 72 componentes e 188 relações entre eles (177 confirmadas por análise estática e 11 só no modelo). O grafo 3D do vídeo inclui também elementos externos ao código (o modelo tem 5 sistemas externos: 72 + 5 = 77), por isso mostra 77 nós e 194 ligações: são outra contagem, não a do modelo.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Em 1 minuto: resumo com âncoras; só fatos que já estão nas seções abaixo -->
+<section class="min1" id="em-1-minuto" aria-labelledby="h-min1">
+  <div class="wrap">
+    <h2 class="lab" id="h-min1">Em 1 minuto</h2>
+    <dl class="m1">
+      <div><dt>O que é</dt><dd>Um mapa C4 do seu repositório, com fluxos animados, conferido por teste e mantido por scripts. Os testes apontam módulos fora do mapa.<span class="m1-l"><a href="#story-1">Ver o mapa</a><a href="#fig-03">As seis entregas</a></span></dd></div>
+      <div><dt>Como funciona</dt><dd>Scripts geram as páginas; a modelagem acompanha as mudanças. São três comandos, e o instalador mostra cada mudança antes de escrever.<span class="m1-l"><a href="#fig-06">Chamadas e tempo</a><a href="#fig-07">Instalar</a></span></dd></div>
+      <div><dt>O que foi medido</dt><dd>72 componentes e 188 relações no axios; gate estrutural 94,6. No teste pré-registrado, a economia de tokens para agentes <b>não foi demonstrada</b>: razão mediana 0,99, com e sem o mapa.<span class="m1-l"><a href="#fig-08">Limites, em diff</a></span></dd></div>
+      <div><dt>Ainda não medido</dt><dd>O ganho de entendimento para pessoas: ainda não há medição com leitores. O estudo está pré-registrado.<span class="m1-l"><a href="#fig-08">Ver o protocolo</a></span></dd></div>
+      <div><dt>Ir direto</dt><dd>Demo ao vivo, código aberto (MIT) e a release 0.1.0.<span class="m1-l"><a data-scr href="demo/explorador/">Demo</a><a data-scr href="https://github.com/skarL007/lodemap">Código</a><a data-scr href="https://github.com/skarL007/lodemap/releases/tag/v0.1.0">Release v0.1.0</a></span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Abertura: o mapa real do axios (72 componentes, 188 relações) e três painéis -->
+<div class="story" id="story-1">
+  <div class="stage">
+    <canvas class="map" aria-hidden="true"></canvas>
+    <p class="vh">Mapa do axios: 72 componentes reais em 8 áreas, ligados por 188 relações do código. Cada ponto é um componente. O campo ocupa a tela inteira, os pontos derivam devagar e pulsos de luz percorrem as relações do ciclo de vida da requisição; passe o cursor sobre um ponto para ver o nome e clique para abri-lo no explorador da demo.</p>
+    <div class="band">
+      <div class="pn on" data-i="-1" data-v="v1.21.1" data-c="72">
+        <div class="wrap">
+          <h2 class="p0-h" id="h-story">Mapa vivo do axios: <span>72 componentes, 188 relações.</span></h2>
+          <p class="p0-r">O Lodemap transforma o seu repositório num fluxograma vivo: quem conversa com quem, por onde passa cada fluxo e o que mudou em cada versão. Scripts geram as páginas, e testes apontam módulos do código que ficaram fora do mapa. Cada ponto acima é um componente real do axios.</p>
+          <div class="p0-b"><a class="btn pri" data-scr href="demo/explorador/">Ver o mapa do axios →</a><a class="btn" data-scr href="#fig-07">Instalar</a></div>
+        </div>
+      </div>
+      <div class="pn" data-i="-2" data-v="v1.21.1" data-c="72">
+        <div class="wrap">
+          <div class="flow">
+            <p class="lab">Fluxo real · mapa do axios</p>
+            <h2>Ciclo de vida da requisição (Node.js)</h2>
+            <p>Oito componentes e sete relações do mapa, em português, numerados na ordem de entrada no fluxo. Na demo, esse fluxo tem 14 passos.</p>
+          </div>
+          <ol class="flist">
+            <li><b>01</b><span>Fábrica da instância padrão<code>lib/axios.js</code></span></li>
+            <li><b>02</b><span>Classe de orquestração de requisições<code>lib/core/Axios.js</code></span></li>
+            <li><b>03</b><span>Mescla de configuração com precedência<code>lib/core/mergeConfig.js</code></span></li>
+            <li><b>04</b><span>Gerenciador da pilha de interceptors<code>core/InterceptorManager.js</code></span></li>
+            <li><b>05</b><span>Despacho da requisição e transformações<code>core/dispatchRequest.js</code></span></li>
+            <li><b>06</b><span>Transformações de requisição e resposta<code>core/transformData.js</code></span></li>
+            <li><b>07</b><span>Transporte HTTP do Node<code>lib/adapters/http.js</code></span></li>
+            <li><b>08</b><span>Resolução da promise pelo status<code>lib/core/settle.js</code></span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="pn" data-i="-1" data-v="v1.21.1" data-c="72">
+        <div class="wrap">
+          <p class="lab" style="grid-column:1/13;margin:0 0 10px">Como funciona · Skill do Claude Code · Open source · MIT · Python 3.11+ e git</p>
+          <ol class="steps"><li><span class="lab">01</span><b>Modelo no repositório</b><p>Structurizr DSL: componentes por área, relações nomeadas e fluxos.</p></li><li><span class="lab">02</span><b>Scripts geram as páginas</b><p>Explorador, leitor e docs. No axios: 17 s e 0 chamadas de modelo sem mudança estrutural.</p></li><li><span class="lab">03</span><b>Teste de cobertura</b><p>Falha quando um módulo do código fica fora do modelo.</p></li><li><span class="lab">04</span><b>Histórico no git</b><p>Cada versão do mapa é comparada com a anterior. Mais abaixo estão as cinco.</p></li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="runway" aria-hidden="true"><div class="run"></div><div class="run"></div><div class="run"></div></div>
+</div>
+
+<div class="nums" role="list" aria-label="Números medidos no axios">
+  <div class="num" role="listitem"><span class="v">72<small>/72</small></span><span class="k">módulos do axios no mapa</span><span class="s">gate estrutural · v1.21.1</span></div>
+  <div class="num" role="listitem"><span class="v">177<small>/177</small></span><span class="k">pares de código encontrados no modelo</span><span class="s">análise AST · v1.21.1</span></div>
+  <div class="num" role="listitem"><span class="v">0</span><span class="k">chamadas de modelo no caso medido sem mudança estrutural</span><span class="s">só scripts</span></div>
+  <div class="num" role="listitem"><span class="v">17<small> s</small></span><span class="k">para os scripts regenerarem tudo</span><span class="s">no axios</span></div>
+  <div class="num" role="listitem"><span class="v">14</span><span class="k">critérios no gate de qualidade</span><span class="s">rubrica determinística · scripts</span></div>
+</div>
+
+<!-- FIG. 01 -->
+<section class="fig" id="fig-01" aria-labelledby="h-01" style="padding-bottom:clamp(64px,9vw,128px)">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>01</em></b><span class="t">O problema</span><p>Quatro dores que todo time que herda um sistema reconhece.</p></div>
+    <div class="main">
+      <h2 id="h-01">O diagrama de ontem já não é o sistema de hoje.</h2>
+      <p class="lede">Times herdam sistemas que ninguém consegue explicar inteiro. A documentação é escrita uma vez e envelhece no merge seguinte; pedir a um modelo para “documentar tudo” consome muitas chamadas e não garante que o texto bate com o código.</p>
+      <ol class="pains body">
+        <li><span class="n">01</span><h3>Diagramas que mentem</h3><p>Desenhados à mão uma vez, nunca mais conferidos contra o código.</p></li>
+        <li><span class="n">02</span><h3>Ninguém vê o que mudou</h3><p>A estrutura se move a cada versão, mas o que entrou, saiu ou foi alterado só aparece lendo o diff inteiro.</p></li>
+        <li><span class="n">03</span><h3>Onboarding lento</h3><p>Quem chega precisa descobrir sozinho por onde o pedido passa.</p></li>
+        <li><span class="n">04</span><h3>Status sem evidência</h3><p>“Pronto” e “em andamento” sem arquivo nem commit que sustentem; números citados sem origem.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FIG. 02: linha do tempo; o mapa muda com a rolagem, versão por versão -->
+<section class="fig f2" id="fig-02" aria-labelledby="h-02" style="padding-top:0;scroll-margin-top:0">
+  <div class="story" id="story-2">
+    <div class="stage">
+      <canvas class="map" aria-hidden="true"></canvas>
+      <p class="vh">Mapa do axios por versão: os componentes novos aparecem preenchidos e com o nome; os alterados têm contorno grosso; as relações novas ficam em traço forte.</p>
+      <div class="band">
+        <div class="pn on" data-i="-1" data-v="v1.21.1" data-c="72">
+          <div class="wrap">
+            <p class="lab" style="grid-column:1/13;margin:0 0 12px">Fig. 02 · Linha do tempo · histórico calculado a partir das versões do mapa no git</p>
+            <h2 class="i2h" id="h-02">Veja o que entrou, saiu e mudou <span>em cada versão.</span></h2>
+            <p class="i2p">A linha do tempo compara identificadores estáveis do mapa entre cinco releases auditadas. Selecione uma versão, toque a evolução e consulte o histórico de um componente. Role para ver o mapa do axios mudar.</p>
+            <div class="i2r"><p class="sel">5 releases auditadas · axios v1.17.0 a v1.21.1</p><a class="btn pri" data-scr href="demo/explorador/">Explorar a linha do tempo →</a></div>
+          </div>
+        </div>
+        <div class="pn" data-i="0" data-v="v1.17.0" data-c="65"><div class="wrap"><p class="big" aria-label="v1.17.0, 263 alterações">v1.17.0<small>Mapa inicial · 65 componentes</small></p><ul class="facts"><li class="tt"><span>Alterações</span><b>263</b></li><li><span>Elementos que entram</span><b>73</b></li><li><span>Relações novas</span><b>184</b></li><li><span>Fluxos novos</span><b>6</b></li></ul></div></div>
+        <div class="pn" data-i="1" data-v="v1.18.0" data-c="65"><div class="wrap"><p class="big" aria-label="v1.18.0, 8 alterações">v1.18.0<small>Nenhum componente novo</small></p><ul class="facts"><li class="tt"><span>Alterações</span><b>8</b></li><li><span>Componentes alterados</span><b>5</b></li><li><span>Relações novas</span><b>3</b></li></ul></div></div>
+        <div class="pn" data-i="2" data-v="v1.19.0" data-c="67"><div class="wrap"><p class="big" aria-label="v1.19.0, 16 alterações">v1.19.0<small>Novos: Cabeçalhos de FormData; Acesso ao Buffer do Node</small></p><ul class="facts"><li class="tt"><span>Alterações</span><b>16</b></li><li><span>Componentes novos</span><b>2</b></li><li><span>Componentes alterados</span><b>7</b></li><li><span>Relações novas · 1 removida</span><b>5</b></li><li><span>Fluxo alterado</span><b>1</b></li></ul></div></div>
+        <div class="pn" data-i="3" data-v="v1.20.0" data-c="69"><div class="wrap"><p class="big" aria-label="v1.20.0, 29 alterações">v1.20.0<small>Novos: Lista compartilhada de métodos HTTP; Normalização para checagem de protocolo</small></p><ul class="facts"><li class="tt"><span>Alterações</span><b>29</b></li><li><span>Componentes novos</span><b>2</b></li><li><span>Componentes alterados</span><b>19</b></li><li><span>Relações novas</span><b>5</b></li><li><span>Fluxos alterados</span><b>3</b></li></ul></div></div>
+        <div class="pn" data-i="4" data-v="v1.21.1" data-c="72"><div class="wrap"><p class="big" aria-label="v1.21.1, 36 alterações">v1.21.1<small>Novos: Verificador de params circulares; Montador de corpo multipart em Blob; Serializador de FormData em Blob multipart</small></p><ul class="facts"><li class="tt"><span>Alterações</span><b>36</b></li><li><span>Componentes novos</span><b>3</b></li><li><span>Componentes alterados</span><b>18</b></li><li><span>Relações novas</span><b>12</b></li><li><span>Fluxo novo · 2 alterados</span><b>1</b></li></ul></div></div>
+      </div>
+    </div>
+    <div class="runway" aria-hidden="true"><div class="run"></div><div class="run"></div><div class="run"></div><div class="run"></div><div class="run"></div><div class="run"></div></div>
+  </div>
+  <div class="wrap after2">
+    <figure class="shot"><img src="../assets/lodemap/axios-tempo-pt.webp" alt="Linha do tempo do mapa do axios com as versões 1.17.0, 1.18.0, 1.19.0, 1.20.0 e 1.21.1" width="1440" height="900" loading="lazy"><figcaption>Captura real da demo em português, com as cinco releases auditadas.</figcaption></figure>
+    <p><a class="btn pri" data-scr href="demo/explorador/">Explorar a linha do tempo →</a></p>
+  </div>
+</section>
+
+<!-- FIG. 03 -->
+<section class="fig" id="fig-03" aria-labelledby="h-03">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>03</em></b><span class="t">O que você recebe</span><p>Uma fonte de verdade no repositório e as saídas geradas a partir dela. Tudo roda local, sem servidor.</p></div>
+    <div class="main">
+      <h2 id="h-03">Seis entregas, todas geradas do mesmo modelo.</h2>
+      <p class="lede">O modelo de arquitetura mora no seu repositório, em Structurizr DSL. As páginas são geradas a partir desse modelo.</p>
+      <div class="body">
+        <div class="dl">
+          <div><span class="ix">3.1</span><h3>Fluxos e componentes</h3><p>Navegue por visões, percorra fluxos e inspecione as relações e os caminhos de código de cada componente.</p><span class="path">explorador/index.html</span></div>
+          <figure class="shot"><img src="../assets/lodemap/axios-fluxo-pt.webp" alt="Fluxo de requisição no explorador do axios" width="1440" height="900" loading="lazy"><figcaption>Fluxo real no explorador em português.</figcaption></figure>
+        </div>
+        <div class="dlp">
+          <div class="dl"><div><span class="ix">3.2</span><h3>Saúde com evidências</h3><p>Referências estáticas de testes, cobertura, histórico git e relatórios JUnit quando disponíveis. Ausência de dados é mostrada como desconhecida; referência a teste não comprova execução.</p><span class="path">explorador · saúde</span></div></div>
+          <div class="dl"><div><span class="ix">3.3</span><h3>Leitor e decisões</h3><p>Documentação com busca, diagramas e decisões registradas. O relatório de evolução apresenta as alterações por versão.</p><span class="path">leitor/index.html</span></div></div>
+          <div class="dl"><div><span class="ix">3.4</span><h3>Métricas com origem</h3><p>Cada número ligado a um componente aponta o arquivo e o commit de onde saiu. Um teste confere se a fonte ainda existe.</p><span class="path">metricas/metricas.json</span></div></div>
+          <div class="dl"><div><span class="ix">3.5</span><h3>Teste de cobertura</h3><p>Um pytest que falha quando algum módulo do código fica fora do modelo. O mapa não envelhece em silêncio: o CI avisa.</p><span class="path">tests/test_arquitetura_cobertura.py</span></div></div>
+        </div>
+        <div class="dl">
+          <div><span class="ix">3.6 · base técnica</span><h3>Modelo C4 em Structurizr DSL</h3><p>Sistema, containers, componentes por área, relações nomeadas, visões e fluxos dinâmicos. Cada componente tem status: pronto, em andamento, aguardando, planejado ou fora do foco.</p><span class="path">workspace.dsl · model/ · views/</span></div>
+          <pre class="code" tabindex="0" aria-label="Trecho de exemplo do DSL gerado"><span class="c"># model/componentes-api.dsl (exemplo)</span>
+<span class="k">group</span> <span class="s">"Roteamento"</span> {
+  roteador = <span class="k">component</span> <span class="s">"Roteador"</span> <span class="s">"Escolhe o agente"</span> {
+    <span class="k">properties</span> {
+      <span class="s">"status"</span> <span class="s">"Em andamento"</span>
+      <span class="s">"codigo"</span> <span class="s">"app/roteador.py"</span>
+    }
+  }
+}
+roteador -> fila <span class="s">"Publica a tarefa"</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIG. 04: a garantia, em faixa invertida -->
+<section class="inv" id="fig-04" aria-labelledby="h-04">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>04</em></b><span class="t">A garantia</span><p>O teste de cobertura e o gate de qualidade existem para o mapa não ficar para trás. São a garantia, não a promessa principal.</p></div>
+    <div class="main">
+      <h2 id="h-04">O teste falha quando o código cresce <span>e o mapa não.</span></h2>
+      <p class="lede">No mapa auditado do axios v1.21.1, o gate confere estrutura e caminhos. A demo mostra referências estáticas de testes; sem relatório de execução, o resultado é desconhecido.</p>
+      <p class="lab" style="margin-top:28px;color:inherit">Gate · axios v1.21.1 · fonte AST</p>
+      <div class="rows" style="margin-top:12px">
+        <div class="row"><div class="v">72<small>/72</small></div><div class="d"><b>Módulos</b>do axios cobertos no modelo.</div></div>
+        <div class="row"><div class="v">177<small>/177</small></div><div class="d"><b>Pares de código</b>encontrados no modelo, além de 208 relações qualificadas.</div></div>
+        <div class="row"><div class="v"><em>94,6</em><small> piso 84,6</small></div><div class="d"><b>Gate de qualidade</b>Nota do mapa do axios e mínimo total comparável. 14 critérios, rubrica objetiva por script.</div></div>
+        <div class="row"><div class="v">1<small> falha</small> → 4<small> ok</small></div><div class="d"><b>Teste de cobertura</b>Numa cópia isolada, com um módulo acrescentado de propósito: “1 failed, 3 passed”; sem ele, “4 passed”.</div></div>
+        <div class="row"><div class="v">616<small> + 4 pulados</small></div><div class="d"><b>Suíte do produto</b>Testes aprovados no Windows. No Linux: 577 aprovados e 43 pulados, porque os testes de interface pulam lá. Commit bb347b5, 11/11/2026.</div></div>
+      </div>
+      <p class="fn">Medição estrutural local. Não substitui testes executados nem garante descrições verdadeiras.</p>
+      <figure class="shot"><img src="../assets/lodemap/axios-saude-pt.webp" alt="Saúde dos componentes no mapa do axios" width="1440" height="900" loading="lazy"><figcaption>Evidências estáticas na demo; ausência de relatório de testes e cobertura é desconhecida.</figcaption></figure>
+      <p class="fn">A linha de base pública é o exemplo do axios: <code>references/baseline-qualidade.json</code> e <code>references/gate-qualidade.md</code>. O gate mede propriedades estruturais; não garante que descrições sejam verdadeiras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FIG. 05 -->
+<section class="fig" id="fig-05" aria-labelledby="h-05">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>05</em></b><span class="t">Diferença</span><p>Para quem é cada ferramenta e que pergunta ela responde. O Lodemap lê o CodeGraph (<code>codegraph_ponte.py</code>).</p></div>
+    <div class="main">
+      <details class="fold" open>
+        <summary><h2 id="h-05">Não é índice de código nem memória de agente. É o mapa para pessoas.</h2><span class="fold-i"><span class="fi-o">Abrir a seção</span><span class="fi-c">Fechar a seção</span></span></summary>
+        <p class="lede">CodeGraph e Graphiti são boas ferramentas, e servem a outro trabalho. O Lodemap usa o primeiro como fonte opcional de relações, com 0 tokens.</p>
+        <table class="cmp body">
+          <caption>Lodemap, CodeGraph e Graphiti, por critério</caption>
+          <thead><tr><th scope="col"><span class="vh">Critério</span></th><th scope="col" class="us">Lodemap</th><th scope="col">CodeGraph</th><th scope="col">Graphiti</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Para quem</th><td class="us" data-l="Lodemap">Pessoas e agentes que precisam entender a arquitetura do repositório</td><td data-l="CodeGraph">Agentes de código que consultam símbolos, chamadas e impacto</td><td data-l="Graphiti">Agentes que precisam de memória de longo prazo</td></tr>
+            <tr><th scope="row">Responde</th><td class="us" data-l="Lodemap">Quem conversa com quem, por onde passa cada fluxo, o status declarado e o que mudou</td><td data-l="CodeGraph">Onde está um símbolo, quem o chama e o que uma edição afeta</td><td data-l="Graphiti">O que o agente sabe e desde quando cada fato vale</td></tr>
+            <tr><th scope="row">Mantido por</th><td class="us" data-l="Lodemap">Scripts geram as páginas; testes apontam módulos fora do mapa; a modelagem depende das mudanças e decisões do projeto</td><td data-l="CodeGraph">Índice atualizado pelo observador de arquivos</td><td data-l="Graphiti">Episódios gravados pelo agente e extraídos por modelo</td></tr>
+            <tr><th scope="row">Mostra a evolução</th><td class="us" data-l="Lodemap">Compara versões do mapa no git; cinco releases auditadas na demo (FIG. 02)</td><td data-l="CodeGraph">Reflete o estado atual do código</td><td data-l="Graphiti">Guarda o histórico dos fatos (valid_at e invalid_at); não desenha a arquitetura</td></tr>
+          </tbody>
+        </table>
+        <p class="fn">As colunas CodeGraph e Graphiti resumem a descrição que cada ferramenta publica em seu servidor MCP, lida em 10/11/2026; confira nos projetos antes de decidir. A coluna Lodemap vem da página do projeto.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FIG. 06: só chamadas, tempo e tokens medidos -->
+<section class="fig" id="fig-06" aria-labelledby="h-06">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>06</em></b><span class="t">Chamadas, tempo e tokens</span><p>Resposta a uma objeção: manter o mapa vivo precisa caber em poucas chamadas. Medido uma vez, em 09/11/2026.</p></div>
+    <div class="main">
+      <details class="fold" open>
+        <summary><h2 id="h-06">Scripts cuidam da geração. A modelagem acompanha as mudanças.</h2><span class="fold-i"><span class="fi-o">Abrir a seção</span><span class="fi-c">Fechar a seção</span></span></summary>
+        <p class="lede">As barras mostram chamadas registradas em rodadas históricas, não uma previsão para modelos novos.</p>
+        <ul class="bars body" aria-label="Chamadas de modelo por rodada medida no axios">
+          <li><span><b>Mapa completo do axios</b><span class="d">v1.20.0, 69 módulos. 4 fases em Sonnet 5.5 (50 chamadas, 8,9 min de modelo) e uma chamada de Haiku 5.5 (54.116 tokens, 66 s).</span></span><span class="vl">51<small>chamadas</small></span><span class="tr" aria-hidden="true"><i style="--w:100%"></i></span></li>
+          <li><span><b>Atualização, v1.20.0 → v1.21.1</b><span class="d">3 módulos novos, 16 descrições revisadas, 12 relações novas. Sonnet: 19 chamadas, 129 s. Haiku: 1 chamada, 26.029 tokens, 34 s.</span></span><span class="vl">20<small>chamadas</small></span><span class="tr" aria-hidden="true"><i style="--w:39%"></i></span></li>
+          <li><span><b>Commit sem mudança de estrutura</b><span class="d">Na execução medida, scripts regeneraram mapa, leitor e documentos em 17 s no axios.</span></span><span class="vl z"><span>0</span><small>chamadas</small></span><span class="tr" aria-hidden="true"><i style="--w:0%"></i></span></li>
+        </ul>
+        <p class="fn">51 = 50 de Sonnet + 1 de Haiku; 20 = 19 + 1. Somas feitas a partir dos números da página do projeto. Nenhuma chamada passou de 100 mil tokens de contexto (pico de 97 mil).</p>
+        <div class="tiles">
+          <div><b>15 de 16</b><span>descrições revisadas ficaram iguais</span><p>Palavra por palavra. Uma mudou: o módulo de cookies, que ganhou suporte à Cookie Store API naquela versão.</p></div>
+          <div><b>59%</b><span>menos revisões de descrição, no rich</span><p>Em 5 pares de versões, 78 arquivos alterados pediram 32 revisões: só reabre o módulo cuja superfície pública mudou.</p></div>
+          <div><b>64.670</b><span>tokens na rota enxuta, no rich</span><p>Contra 129.385 de um subagente com a mesma nota (96,9; intervalo de 95%: 92,7 a 98,7).</p></div>
+        </div>
+        <p class="ausente"><b>Ganho para pessoas: não medido ainda.</b> A economia de tokens para agentes <b>não</b> foi demonstrada (FIG. 08). Esta seção mostra só chamadas, tempo e tokens medidos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FIG. 07 -->
+<section class="fig" id="fig-07" aria-labelledby="h-07">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>07</em></b><span class="t">Instalar</span><p>Requer Python 3.11+ e git. O instalador mostra cada mudança, guarda cópia de tudo que toca e desfaz byte a byte.</p></div>
+    <div class="main">
+      <h2 id="h-07">Três comandos. Nada é escrito sem você ver antes.</h2>
+      <div class="steps2 body">
+        <figure class="term">
+          <div class="fhead"><span>Instalar a skill e os seis agentes</span><span>terminal</span></div>
+<pre tabindex="0" aria-label="Comandos de instalação"><span class="c"># versão 0.1.0 no repositório · licença MIT</span>
+<span class="p"></span>git clone https://github.com/skarL007/lodemap &amp;&amp; cd lodemap
+<span class="p"></span>python -m lodemap instalar --perfil padrao            <span class="c"># simulação: só mostra</span>
+<span class="p"></span>python -m lodemap instalar --perfil padrao --aplicar  <span class="c"># aplica, com backup e manifesto</span></pre>
+        </figure>
+        <figure class="term">
+          <div class="fhead"><span>Permissão, por repositório</span><span>terminal</span></div>
+<pre tabindex="0" aria-label="Comandos de permissão"><span class="p"></span>python -m lodemap plano --repo .   <span class="c"># 0 tokens: módulos, tempo, arquivos</span>
+<span class="p"></span>python -m lodemap consentir --repo . --escopos gerar,modelo
+<span class="p"></span>python -m lodemap reverter         <span class="c"># desfaz a última instalação</span></pre>
+        </figure>
+      </div>
+      <ul class="consent">
+        <li><b>Plano antes de tudo</b>O <code>plano</code> conta os módulos, estima o tempo pela rodada medida e lista os arquivos que seriam criados. Não chama modelo. Se não achar módulo, avisa em vez de estimar zero.</li>
+        <li><b>Consentimento por escopo</b><code>gerar</code> (só scripts), <code>gancho</code> (commit) e <code>modelo</code> (passos com modelo, dentro de um teto mensal finito).</li>
+        <li><b>O que o consentimento não é</b>Um registro que a skill e os agentes leem e seguem. Nenhum hook o impõe; o único hook instalado só mostra um aviso uma vez.</li>
+        <li><b>Gancho de commit opcional</b>Só executa scripts cujo hash foi aprovado. Depois de um <code>git pull</code> que os muda, registra o aviso e não roda nada até nova aprovação.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FIG. 08 -->
+<section class="fig" id="fig-08" aria-labelledby="h-08">
+  <div class="wrap cols">
+    <div class="leg"><b>Fig. <em>08</em></b><span class="t">Limites, em diff</span><p>O sinal − é o que o Lodemap ainda não faz ou não provou. O + é o que está pronto e foi medido.</p></div>
+    <div class="main">
+      <h2 id="h-08">O que ele ainda não faz, escrito como diff.</h2>
+      <ul class="diff body">
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>Economia de tokens para agentes: não demonstrada.</b><span>Num teste pré-registrado (Sonnet, 16 tarefas de navegação no chi e no axios, 3 rodadas cada), os tokens foram os mesmos com e sem o mapa: razão mediana 0,99. O acerto se manteve (recall 0,991 contra 0,977). Ele é antes de tudo um mapa para pessoas.</span></div></li>
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>Ganho de entendimento para pessoas: não medido ainda.</b><span>Ainda não há medição com leitores. O estudo está <a href="https://github.com/skarL007/lodemap/blob/7cc6f20/experimentos/estudo-pessoas/PROTOCOLO.md">pré-registrado</a>, com gabarito e análise fixados antes da coleta.</span></div></li>
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>Telemetria em execução: fora do escopo.</b><span>O modo Saúde reúne evidências estáticas e relatórios disponíveis. Ele não observa o sistema em execução; a árvore de trabalho não é verificada.</span></div></li>
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>Evidências de teste são estáticas.</b><span>A demo reúne cinco releases auditadas, de v1.17.0 a v1.21.1, mas o modo Saúde mostra só referências estáticas de testes: os relatórios de cobertura e JUnit estão ausentes, então o resultado de execução é desconhecido.</span></div></li>
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>As fases que chamam modelo só rodaram no Windows.</b><span>A suíte passa no CI em Linux, macOS e Windows (commit 47dfe73). Scripts, testes, regeneração e gancho rodaram também no Linux (Ubuntu 24.04); as fases que chamam modelo, só no Windows.</span></div></li>
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>Ainda há frases falsas.</b><span>Com a conferência, 5 de 213 descrições de módulo eram falsas segundo um juiz Sonnet no chi e no axios (antes dela, 15 de 108). A conferência usa cerca de 3,7 vezes os tokens.</span></div></li>
+        <li class="menos"><span class="sg" aria-label="Não">−</span><div class="tx"><b>Prova de relação só por imports.</b><span>Macros do Rust, reflection e injeção de dependência não são seguidos. Java, Kotlin, C# e C/C++ ainda não têm medição em repositório real. Passos com modelo enviam à Anthropic o código que leem, pelo Claude Code.</span></div></li>
+        <li class="mais"><span class="sg" aria-label="Sim">+</span><div class="tx"><b>Geração do mapa, explorador, leitor, gate e atualização incremental.</b><span>Medidos em dois repositórios públicos, axios e rich. Gate estrutural 94,6, piso 84,6 e 72 módulos cobertos na demo v1.21.1.</span></div></li>
+        <li class="mais"><span class="sg" aria-label="Sim">+</span><div class="tx"><b>Instalador reversível, permissão por escopo e gancho com hash aprovado.</b><span>Suíte do produto: 616 testes aprovados no Windows (4 pulados) e 577 no Linux (43 pulados), commit bb347b5, 11/11/2026.</span></div></li>
+        <li class="mais"><span class="sg" aria-label="Sim">+</span><div class="tx"><b>Teste pré-registrado publicado, com o resultado desfavorável.</b><span>Licença MIT, README com números medidos, limites e segurança, e terminal em inglês ou português.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fig" aria-labelledby="h-fam">
+  <div class="wrap">
+    <h2 class="vh" id="h-fam">Família de projetos</h2>
+    <p class="lab" style="padding:0 0 14px">Família de projetos</p>
+    <div class="fam fam2">
+      <article><h3>Lodemap</h3><p>O mapa e a documentação do projeto. Funciona sozinho, sem servidor. O CodeGraph é uma integração opcional. Esta página.</p></article>
+      <article><h3><a href="../lodeward/">Lodeward <small>(ex-SynapseEngine)</small></a></h3><p>Servidor MCP e hooks em Rust para o Claude Code, antes chamado SynapseEngine: memória de projeto para agentes, firewall antes da execução, lições só com aprovação, agentes padrão e números com origem. Em desenvolvimento.</p><p class="fam-a"><a href="../lodeward/">Página do Lodeward</a><a href="../#p-syn">Ficha no portfólio</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="h-end">
+  <div class="wrap">
+    <h2 id="h-end">Quer o mapa <span>do seu repositório?</span></h2>
+    <p>A versão 0.1.0 está no repositório e o código é aberto (MIT). Abra a demo ao vivo ou fale comigo para testar no seu código.</p>
+    <div class="btns">
+      <a class="btn pri" data-scr href="../../#contato">Falar com Marcelo</a>
+      <a class="btn" data-scr href="demo/explorador/">Ver o mapa do axios</a>
+    </div>
+    <div class="f">
+      <a class="go" data-scr href="demo/explorador/">Explorador <span>demo/explorador</span></a>
+      <a class="go" data-scr href="demo/">Demo <span>demo · índice</span></a>
+      <a class="go" data-scr href="https://github.com/skarL007/lodemap">Código <span>github.com/skarL007/lodemap</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="legal"><span>Marcelo Machuca · Desenvolvedor de Soluções em IA</span><span>Concepção e direção de produto por Marcelo; implementação com apoio de agentes de IA. <a href="../">Voltar ao portfólio</a></span></div>
+</footer>
+<script>
+(function(){var f=document.querySelector('.vhero .vid');if(!f)return;var b=f.querySelector('.vplay');
+function vis(){var vs=f.querySelectorAll('video');for(var i=0;i<vs.length;i++)if(vs[i].offsetParent!==null)return vs[i];return vs[0]}
+b.addEventListener('click',function(){var v=vis();f.classList.add('tocando');var p=v.play();if(p&&p.catch)p.catch(function(){f.classList.remove('tocando')});v.focus({preventScroll:true})});
+[].forEach.call(f.querySelectorAll('video'),function(v){v.addEventListener('play',function(){f.classList.add('tocando')});v.addEventListener('ended',function(){f.classList.remove('tocando')})});
+})();
+</script>
+<script>
+/* FIG. 05 e 06: recolhidas por padrão; um link para a seção (menu, "Em 1 minuto", endereço com #) abre a seção antes de rolar. Sem JS, ficam abertas. */
+(function(){var F=[].slice.call(document.querySelectorAll("details.fold"));if(!F.length)return;
+F.forEach(function(d){d.open=false});
+function fold(t){return t&&(t.matches("details.fold")?t:t.querySelector("details.fold"))}
+function alvo(h){var id="";try{id=decodeURIComponent((h||"").replace(/^#/,""))}catch(e){}return id?document.getElementById(id):null}
+function abre(t){var d=fold(t);if(d&&!d.open){d.open=true;return true}return false}
+var t0=alvo(location.hash);if(abre(t0))addEventListener("load",function(){t0.scrollIntoView({behavior:"instant"})});
+addEventListener("hashchange",function(){var t=alvo(location.hash);if(abre(t))requestAnimationFrame(function(){t.scrollIntoView()})});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)abre(alvo(a.getAttribute("href")))});
+})();
+</script>
+<script src="../assets/lodemap/lodemap-c-dados.js" defer></script>
+<script src="../assets/lodemap/lodemap-c-campo.js" defer></script>
+<script src="../assets/lodemap/lodemap-c.js" defer></script>
+</body>
+</html>
